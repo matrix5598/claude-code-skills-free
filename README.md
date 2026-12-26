@@ -2,11 +2,11 @@
 
 # Free Claude Code Skills
 
-**6 drop-in skills that make Claude Code check, fix and ship your project like a senior dev.**
+**10 drop-in skills that make Claude Code check, fix and ship your project like a senior dev.**
 
-Security audit · SEO audit · App Store rejections · Launch checklist · Shopify sections · Profit margins
+Security audit · SEO audit · App Store rejections · Launch checklist · Shopify sections · Profit margins · Handoffs · Rules sync · Safety hooks · Proof of done
 
-[![Skills](https://img.shields.io/badge/skills-6-ff6b00)](#the-skills)
+[![Skills](https://img.shields.io/badge/skills-10-ff6b00)](#the-skills)
 [![License: MIT](https://img.shields.io/badge/license-MIT-black)](LICENSE)
 [![More skills](https://img.shields.io/badge/pro%20skills-genzlabs.de-ff6b00)](https://genzlabs.de/en/skills/)
 
@@ -46,6 +46,10 @@ Claude picks the right skill automatically.
 | [`launch-checklist`](skills/launch-checklist/SKILL.md) | Checks your repo against a go-live list: legal pages, payments, security, backups, monitoring, SEO, analytics. |
 | [`shopify-section-builder`](skills/shopify-section-builder/SKILL.md) | Builds theme-editor-ready OS 2.0 sections with schema settings, scoped CSS and safe vanilla JS. |
 | [`margin-check`](skills/margin-check/SKILL.md) | Real profit per unit for Amazon.de, eBay.de, OTTO, Kaufland and Shopify, with German VAT, fees, returns and ads. |
+| [`context-handoff`](skills/context-handoff/SKILL.md) | Writes a short `HANDOFF.md` (goal, state, decisions, next steps, start prompt) so the next session or another agent continues without re-explaining. |
+| [`agents-sync`](skills/agents-sync/SKILL.md) | One `AI_RULES.md` as source of truth, synced to `CLAUDE.md`, `AGENTS.md`, Cursor rules, Copilot and Gemini files. Flags drift and conflicts. |
+| [`safe-guard`](skills/safe-guard/SKILL.md) | Installs a PreToolUse hook that asks before `rm -rf`, `DROP TABLE`, force-push to main, `terraform destroy` and friends. Tested, stdlib only. |
+| [`prove-it`](skills/prove-it/SKILL.md) | No more "should work": runs build, tests and a direct check per claim, then reports a ✅ / ❌ / ❓ table. |
 
 ## Want more?
 
