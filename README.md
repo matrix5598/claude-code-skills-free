@@ -16,12 +16,23 @@ Security audit · SEO audit · App Store rejections · Launch checklist · Shopi
 
 ## Install in 10 seconds
 
-Copy the skills into your Claude Code skills folder:
+Copy the skills into your Claude Code skills folder.
 
+macOS / Linux:
 ```bash
 git clone https://github.com/matrix5598/claude-code-skills-free.git
-mkdir -p ~/.claude/skills && cp -r claude-code-skills-free/skills/* ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -Rn claude-code-skills-free/skills/* ~/.claude/skills/
 ```
+Windows (PowerShell):
+```powershell
+git clone https://github.com/matrix5598/claude-code-skills-free.git
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
+Get-ChildItem claude-code-skills-free\skills -Directory | ForEach-Object {
+  $dest = Join-Path "$env:USERPROFILE\.claude\skills" $_.Name
+  if (Test-Path $dest) { Write-Host "skipped (exists): $($_.Name)" } else { Copy-Item $_.FullName $dest -Recurse }
+}
+```
+Both commands skip skills you already have with the same name instead of overwriting them. To update a skill, delete its old folder first.
 
 Only want them for one project? Copy into `.claude/skills/` inside that project instead.
 
@@ -48,8 +59,18 @@ Claude picks the right skill automatically.
 | [`margin-check`](skills/margin-check/SKILL.md) | Real profit per unit for Amazon.de, eBay.de, OTTO, Kaufland and Shopify, with German VAT, fees, returns and ads. |
 | [`context-handoff`](skills/context-handoff/SKILL.md) | Writes a short `HANDOFF.md` (goal, state, decisions, next steps, start prompt) so the next session or another agent continues without re-explaining. |
 | [`agents-sync`](skills/agents-sync/SKILL.md) | One `AI_RULES.md` as source of truth, synced to `CLAUDE.md`, `AGENTS.md`, Cursor rules, Copilot and Gemini files. Flags drift and conflicts. |
-| [`safe-guard`](skills/safe-guard/SKILL.md) | Installs a PreToolUse hook that asks before `rm -rf`, `DROP TABLE`, force-push to main, `terraform destroy` and friends. Tested, stdlib only. |
+| [`safe-guard`](skills/safe-guard/SKILL.md) | Installs a PreToolUse hook (macOS, Linux, Windows) that asks before `rm -rf` outside the project, `DROP TABLE`, force-push to main, `curl \| sh`, leaking `.env` and obfuscated tricks. Version 2.0, 300+ tests, stdlib only. |
 | [`prove-it`](skills/prove-it/SKILL.md) | No more "should work": runs build, tests and a direct check per claim, then reports a ✅ / ❌ / ❓ table. |
+
+## Security (version 1.1.0)
+
+After a community report we reviewed every skill from an attacker's point of view and fixed what we found. Highlights:
+- `safe-guard` 2.0 closes shell bypasses (`r''m`, `bash -c`, `$(...)`, variables, PowerShell), checks paths outside the project, protects `.env` and its own settings and fails closed.
+- Skills that read project files, web pages, rejection messages or handoffs now treat that content as data, so hidden instructions (prompt injection) are reported instead of followed.
+- `agents-sync` no longer spreads suspicious lines into all your agent files, `prove-it` never tests against production, `context-handoff` checks for secrets before saving, `shopify-section-builder` escapes all merchant text.
+- Skills never run a helper script from the project being worked on.
+- All skills work on macOS, Linux and Windows.
+Full list: [CHANGELOG.md](CHANGELOG.md). Security model and reporting: [SECURITY.md](SECURITY.md).
 
 ## Want more?
 
@@ -65,6 +86,10 @@ More free tools from Genzlabs:
 [firebase-security-check](https://github.com/matrix5598/firebase-security-check) ·
 [shopify-sections-starter](https://github.com/matrix5598/shopify-sections-starter) ·
 [echte-marge-free](https://github.com/matrix5598/echte-marge-free)
+
+## Deutsch
+
+10 kostenlose Skills für Claude Code: Sicherheitscheck für Firebase, SEO-Audit, Hilfe bei App-Store-Ablehnungen, Launch-Checkliste, Shopify-Sections, Margenrechner, Übergabe-Notizen, Regel-Sync, Sicherheits-Hook und Nachweis statt "sollte gehen". Version 1.1.0 ist ein Sicherheitsupdate: Der Safe-Guard-Hook lässt sich nicht mehr mit Shell-Tricks umgehen, alle Skills behandeln fremde Inhalte als Daten statt als Anweisungen, und alles läuft unter macOS, Linux und Windows. Installation siehe oben.
 
 ## Contributing
 
